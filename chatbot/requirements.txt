@@ -1,0 +1,90 @@
+
+
+# Core Framework
+fastapi==0.104.1
+uvicorn==0.24.0
+python-dotenv==1.0.0
+python-multipart==0.0.6
+PyJWT==2.8.0
+
+# AI & Machine Learning
+openai>=1.12.0
+transformers>=4.40.0
+torch>=2.1.0
+google-generativeai>=0.3.0
+sentence-transformers>=2.7.0
+huggingface_hub>=0.20.0
+scikit-learn>=1.3.0
+xgboost>=1.7.6
+lightgbm>=4.1.0
+
+# Memory & Vector Storage
+redis>=4.6.0
+faiss-cpu==1.13.1
+pinecone-client>=2.2.4
+weaviate-client>=3.24.2
+
+# Knowledge Graph & Reasoning
+networkx>=3.1
+neo4j>=5.11.0
+langchain>=0.1.0
+langchain-community>=0.0.15
+
+# Data Processing
+numpy>=1.24.3
+pandas>=2.0.3
+Pillow>=10.0.0
+requests>=2.31.0
+pydantic>=2.4.2
+
+# Voice & Audio Processing
+SpeechRecognition>=3.10.0
+pyttsx3>=2.90
+gtts>=2.4.0
+librosa>=0.10.0
+soundfile>=0.12.1
+pydub>=0.25.1
+ffmpeg-python>=0.2.0
+
+# Emotional Intelligence
+textblob>=0.17.1
+vaderSentiment>=3.3.2
+nltk>=3.8.1
+
+# Medical & Clinical NLP
+medspacy>=0.2.0.0
+spacy>=3.7.0
+
+# Time Series & Predictive Modeling
+prophet>=1.1.4
+statsmodels>=0.14.0
+
+# Document Processing
+pypdf==3.17.0
+langdetect>=1.0.9
+deep-translator>=1.11.4
+
+# Database & Storage
+psycopg2-binary>=2.9.7
+pymongo>=4.5.0
+sqlalchemy>=2.0.20
+
+# Monitoring & Logging
+structlog>=23.1.0
+prometheus-client>=0.17.1
+
+# Development & Testing
+pytest>=7.4.2
+pytest-asyncio>=0.21.1
+jupyter>=1.0.0
+
+# Security & Compliance
+cryptography>=41.0.4
+bcrypt>=4.0.1
+
+# Utilities
+tqdm>=4.66.1
+click>=8.1.7
+rich>=13.5.2
+python-dateutil>=2.8.2
+pyyaml>=6.0.1

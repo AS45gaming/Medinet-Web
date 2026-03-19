@@ -1,0 +1,577 @@
+{
+    "model_info": {
+        "name": "Pathology Tumor Detection AI",
+        "version": "1.0.0",
+        "base_model": "ResNet18 (MONAI Bundle)",
+        "dataset": "Camelyon16 (Whole-Slide Pathology Images)",
+        "accuracy": 0.90,
+        "froc_score": 0.72,
+        "task": "Metastatic Tissue Detection in Whole-Slide Pathology Images",
+        "threshold": 0.5,
+        "description": "Detects metastatic cancer tissue in pathology slides using deep learning"
+    },
+    "cancer_types": {
+        "breast_cancer": {
+            "name": "Breast Cancer",
+            "icd_codes": [
+                "C50",
+                "C50.0",
+                "C50.1",
+                "C50.2",
+                "C50.9"
+            ],
+            "subtypes": [
+                "Invasive Ductal Carcinoma (IDC)",
+                "Invasive Lobular Carcinoma (ILC)",
+                "Ductal Carcinoma In Situ (DCIS)",
+                "Triple Negative Breast Cancer (TNBC)",
+                "HER2 Positive",
+                "Hormone Receptor Positive"
+            ],
+            "staging": {
+                "Stage 0": "DCIS - Non-invasive, localized to ducts",
+                "Stage I": "Tumor ≤2cm, limited to breast",
+                "Stage II": "Tumor 2-5cm or lymph node involvement",
+                "Stage III": "Locally advanced, significant lymph node spread",
+                "Stage IV": "Metastatic - spread to distant organs"
+            },
+            "pathology_markers": [
+                "ER",
+                "PR",
+                "HER2",
+                "Ki-67",
+                "p53",
+                "BRCA1",
+                "BRCA2"
+            ],
+            "report_indicators": {
+                "cancer_positive": [
+                    "carcinoma",
+                    "malignant",
+                    "invasive",
+                    "metastatic",
+                    "adenocarcinoma",
+                    "DCIS",
+                    "IDC",
+                    "ILC",
+                    "neoplasm",
+                    "tumor confirmed",
+                    "positive nodes",
+                    "lymphovascular invasion"
+                ],
+                "cancer_negative": [
+                    "benign",
+                    "fibrocystic",
+                    "fibroadenoma",
+                    "normal breast tissue",
+                    "no malignancy",
+                    "negative for carcinoma",
+                    "no evidence of malignancy"
+                ],
+                "high_risk": [
+                    "atypical ductal hyperplasia",
+                    "lobular carcinoma in situ (LCIS)",
+                    "radial scar",
+                    "sclerosing adenosis"
+                ]
+            }
+        },
+        "lung_cancer": {
+            "name": "Lung Cancer",
+            "icd_codes": [
+                "C34",
+                "C34.0",
+                "C34.1",
+                "C34.2",
+                "C34.3"
+            ],
+            "subtypes": [
+                "Non-Small Cell Lung Cancer (NSCLC)",
+                "Small Cell Lung Cancer (SCLC)",
+                "Adenocarcinoma",
+                "Squamous Cell Carcinoma",
+                "Large Cell Carcinoma"
+            ],
+            "staging": {
+                "Stage I": "Localized tumor, no lymph node spread",
+                "Stage II": "Tumor with nearby lymph node involvement",
+                "Stage III": "Locally advanced or mediastinal spread",
+                "Stage IV": "Metastatic"
+            },
+            "pathology_markers": [
+                "EGFR",
+                "ALK",
+                "PD-L1",
+                "KRAS",
+                "ROS1",
+                "BRAF"
+            ],
+            "report_indicators": {
+                "cancer_positive": [
+                    "adenocarcinoma",
+                    "squamous cell carcinoma",
+                    "small cell carcinoma",
+                    "malignant neoplasm",
+                    "bronchogenic carcinoma",
+                    "lung mass",
+                    "pleural effusion malignant"
+                ],
+                "cancer_negative": [
+                    "benign pulmonary nodule",
+                    "bronchitis",
+                    "pneumonia",
+                    "no malignancy detected",
+                    "normal lung tissue"
+                ],
+                "high_risk": [
+                    "atypical adenomatous hyperplasia",
+                    "carcinoid tumor",
+                    "pulmonary hamartoma"
+                ]
+            }
+        },
+        "colon_cancer": {
+            "name": "Colorectal Cancer",
+            "icd_codes": [
+                "C18",
+                "C19",
+                "C20"
+            ],
+            "subtypes": [
+                "Colorectal Adenocarcinoma",
+                "Mucinous Adenocarcinoma",
+                "Signet Ring Cell Carcinoma"
+            ],
+            "staging": {
+                "Stage I": "Cancer in inner layers, no lymph node spread",
+                "Stage II": "Cancer through colon wall, no lymph nodes",
+                "Stage III": "Lymph node involvement",
+                "Stage IV": "Distant metastasis (liver, lungs)"
+            },
+            "pathology_markers": [
+                "MSI",
+                "KRAS",
+                "BRAF",
+                "MLH1",
+                "MSH2",
+                "CEA"
+            ],
+            "report_indicators": {
+                "cancer_positive": [
+                    "adenocarcinoma of colon",
+                    "colorectal carcinoma",
+                    "polyp with high-grade dysplasia",
+                    "invasive carcinoma",
+                    "lymph node positive"
+                ],
+                "cancer_negative": [
+                    "tubular adenoma",
+                    "low-grade dysplasia",
+                    "hyperplastic polyp",
+                    "benign colonic mucosa"
+                ],
+                "high_risk": [
+                    "villous adenoma",
+                    "tubulovillous adenoma",
+                    "high-grade dysplasia"
+                ]
+            }
+        },
+        "prostate_cancer": {
+            "name": "Prostate Cancer",
+            "icd_codes": [
+                "C61"
+            ],
+            "subtypes": [
+                "Prostate Adenocarcinoma",
+                "Small Cell Carcinoma",
+                "Ductal Adenocarcinoma"
+            ],
+            "staging": {
+                "Stage I": "Microscopic cancer, low grade",
+                "Stage II": "Confined to prostate",
+                "Stage III": "Extends beyond prostate",
+                "Stage IV": "Spread to lymph nodes or distant organs"
+            },
+            "pathology_markers": [
+                "PSA",
+                "Gleason Score",
+                "Grade Group",
+                "PSMA",
+                "BRCA2"
+            ],
+            "gleason_grading": {
+                "6 (3+3)": "Grade Group 1 - Low risk",
+                "7 (3+4)": "Grade Group 2 - Intermediate-favorable risk",
+                "7 (4+3)": "Grade Group 3 - Intermediate-unfavorable risk",
+                "8 (4+4)": "Grade Group 4 - High risk",
+                "9-10": "Grade Group 5 - Very high risk"
+            },
+            "report_indicators": {
+                "cancer_positive": [
+                    "prostatic adenocarcinoma",
+                    "Gleason score",
+                    "Grade Group",
+                    "carcinoma of prostate",
+                    "positive cores",
+                    "perineural invasion"
+                ],
+                "cancer_negative": [
+                    "benign prostatic hyperplasia (BPH)",
+                    "no carcinoma identified",
+                    "benign glands",
+                    "prostatitis"
+                ],
+                "high_risk": [
+                    "high-grade PIN",
+                    "atypical small acinar proliferation (ASAP)"
+                ]
+            }
+        },
+        "cervical_cancer": {
+            "name": "Cervical Cancer",
+            "icd_codes": [
+                "C53",
+                "C53.0",
+                "C53.1",
+                "C53.8",
+                "C53.9"
+            ],
+            "subtypes": [
+                "Squamous Cell Carcinoma",
+                "Adenocarcinoma",
+                "Adenosquamous Carcinoma"
+            ],
+            "staging": {
+                "Stage I": "Confined to cervix",
+                "Stage II": "Beyond cervix, not pelvic wall",
+                "Stage III": "Extends to pelvic wall",
+                "Stage IV": "Bladder/rectum involvement or distant spread"
+            },
+            "pathology_markers": [
+                "HPV",
+                "p16",
+                "Ki-67",
+                "HSIL",
+                "LSIL"
+            ],
+            "pap_smear_classification": {
+                "NILM": "Negative for Intraepithelial Lesion or Malignancy - NORMAL",
+                "ASC-US": "Atypical Squamous Cells of Undetermined Significance - Follow-up needed",
+                "LSIL": "Low-Grade Squamous Intraepithelial Lesion - Mild dysplasia",
+                "HSIL": "High-Grade Squamous Intraepithelial Lesion - Severe dysplasia, precancerous",
+                "SCC": "Squamous Cell Carcinoma - Confirmed cancer",
+                "AGC": "Atypical Glandular Cells - Possible glandular abnormality"
+            },
+            "report_indicators": {
+                "cancer_positive": [
+                    "squamous cell carcinoma",
+                    "adenocarcinoma cervix",
+                    "HSIL",
+                    "carcinoma in situ",
+                    "invasive cancer"
+                ],
+                "cancer_negative": [
+                    "NILM",
+                    "negative",
+                    "no dysplasia",
+                    "normal cervical cells"
+                ],
+                "high_risk": [
+                    "HSIL",
+                    "CIN III",
+                    "ASC-H",
+                    "HPV positive with HSIL"
+                ]
+            }
+        },
+        "lymphoma": {
+            "name": "Lymphoma (Hodgkin/Non-Hodgkin)",
+            "icd_codes": [
+                "C81",
+                "C82",
+                "C83",
+                "C84",
+                "C85"
+            ],
+            "subtypes": [
+                "Hodgkin Lymphoma",
+                "Diffuse Large B-Cell Lymphoma (DLBCL)",
+                "Follicular Lymphoma",
+                "Burkitt Lymphoma",
+                "T-Cell Lymphoma"
+            ],
+            "staging": {
+                "Stage I": "Single lymph node region",
+                "Stage II": "Two or more lymph node regions, same side of diaphragm",
+                "Stage III": "Both sides of diaphragm",
+                "Stage IV": "Disseminated to bone marrow/liver/other organs"
+            },
+            "pathology_markers": [
+                "CD20",
+                "CD30",
+                "Reed-Sternberg cells",
+                "BCL2",
+                "BCL6",
+                "MYC"
+            ],
+            "report_indicators": {
+                "cancer_positive": [
+                    "Reed-Sternberg cells",
+                    "lymphoma",
+                    "malignant lymphocytes",
+                    "DLBCL",
+                    "Hodgkin",
+                    "follicular lymphoma positive"
+                ],
+                "cancer_negative": [
+                    "reactive lymph node",
+                    "follicular hyperplasia",
+                    "no malignant cells identified"
+                ],
+                "high_risk": [
+                    "atypical lymphoid infiltrate",
+                    "suspicious for lymphoma"
+                ]
+            }
+        },
+        "melanoma": {
+            "name": "Melanoma (Skin Cancer)",
+            "icd_codes": [
+                "C43",
+                "C43.0",
+                "C43.9"
+            ],
+            "subtypes": [
+                "Superficial Spreading Melanoma",
+                "Nodular Melanoma",
+                "Lentigo Maligna Melanoma",
+                "Acral Lentiginous Melanoma"
+            ],
+            "breslow_thickness": {
+                "≤1.0mm": "Stage I - Thin melanoma, excellent prognosis",
+                "1.01-2.0mm": "Stage II A - Intermediate thickness",
+                "2.01-4.0mm": "Stage II B - Thick melanoma",
+                ">4.0mm": "Stage II C/III - Very thick, higher risk"
+            },
+            "pathology_markers": [
+                "BRAF V600E",
+                "NRAS",
+                "S100",
+                "Melan-A",
+                "HMB45",
+                "SOX10"
+            ],
+            "report_indicators": {
+                "cancer_positive": [
+                    "melanoma",
+                    "malignant melanocytes",
+                    "BRAF mutation",
+                    "Clark level",
+                    "Breslow thickness",
+                    "ulceration present",
+                    "mitotic figures"
+                ],
+                "cancer_negative": [
+                    "benign nevus",
+                    "compound nevus",
+                    "no malignant melanocytes",
+                    "no atypia"
+                ],
+                "high_risk": [
+                    "severely dysplastic nevus",
+                    "atypical Spitz tumor"
+                ]
+            }
+        },
+        "leukemia": {
+            "name": "Leukemia",
+            "icd_codes": [
+                "C91",
+                "C92",
+                "C93",
+                "C94",
+                "C95"
+            ],
+            "subtypes": [
+                "Acute Myeloid Leukemia (AML)",
+                "Chronic Myeloid Leukemia (CML)",
+                "Acute Lymphoblastic Leukemia (ALL)",
+                "Chronic Lymphocytic Leukemia (CLL)"
+            ],
+            "pathology_markers": [
+                "WBC count",
+                "blast percentage",
+                "BCR-ABL",
+                "FLT3",
+                "NPM1",
+                "Philadelphia chromosome"
+            ],
+            "report_indicators": {
+                "cancer_positive": [
+                    "blast cells >20%",
+                    "leukemia confirmed",
+                    "Philadelphia chromosome positive",
+                    "AML",
+                    "ALL",
+                    "CML",
+                    "hypercellular marrow with blasts"
+                ],
+                "cancer_negative": [
+                    "normal bone marrow",
+                    "reactive changes",
+                    "no blast cells identified",
+                    "no leukemia identified"
+                ],
+                "high_risk": [
+                    "MDS",
+                    "myelodysplastic syndrome",
+                    "blast percentage 5-19%"
+                ]
+            }
+        }
+    },
+    "pathology_report_analysis": {
+        "key_sections": [
+            "Clinical History",
+            "Specimen",
+            "Gross Description",
+            "Microscopic Description",
+            "Immunohistochemistry (IHC)",
+            "Molecular Studies",
+            "Diagnosis / Final Pathological Diagnosis",
+            "Comment",
+            "TNM Staging",
+            "Margin Status"
+        ],
+        "critical_keywords": {
+            "definitive_cancer": [
+                "carcinoma",
+                "adenocarcinoma",
+                "malignant",
+                "metastatic",
+                "invasive carcinoma",
+                "confirmed malignancy",
+                "positive for malignancy",
+                "squamous cell carcinoma",
+                "small cell carcinoma",
+                "large cell carcinoma",
+                "transitional cell carcinoma",
+                "hepatocellular carcinoma",
+                "renal cell carcinoma",
+                "papillary carcinoma"
+            ],
+            "precancerous": [
+                "carcinoma in situ",
+                "high-grade dysplasia",
+                "HSIL",
+                "CIN III",
+                "severe dysplasia",
+                "atypical ductal hyperplasia",
+                "LCIS",
+                "high-grade PIN",
+                "ASAP",
+                "high-grade DCIS",
+                "intraepithelial neoplasia",
+                "non-invasive carcinoma"
+            ],
+            "benign_indicators": [
+                "benign",
+                "no malignancy",
+                "negative for carcinoma",
+                "no evidence of malignancy",
+                "NILM",
+                "inflammatory changes only",
+                "fibroadenoma",
+                "cyst",
+                "normal tissue",
+                "reactive changes",
+                "no atypia",
+                "benign neoplasm"
+            ],
+            "indeterminate": [
+                "cannot exclude",
+                "suspicious for",
+                "atypical",
+                "cannot rule out",
+                "further testing required",
+                "indeterminate",
+                "equivocal",
+                "borderline",
+                "correlation with clinical findings",
+                "recommend repeat biopsy"
+            ]
+        },
+        "tnm_staging": {
+            "T": {
+                "Tx": "Primary tumor cannot be assessed",
+                "T0": "No evidence of primary tumor",
+                "Tis": "Carcinoma in situ",
+                "T1": "Tumor ≤2cm",
+                "T2": "Tumor 2-5cm",
+                "T3": "Tumor >5cm",
+                "T4": "Tumor of any size with invasion"
+            },
+            "N": {
+                "Nx": "Regional lymph nodes cannot be assessed",
+                "N0": "No regional lymph node metastasis",
+                "N1": "Metastasis in 1-3 regional lymph nodes",
+                "N2": "Metastasis in 4-9 regional lymph nodes",
+                "N3": "Metastasis in 10+ regional lymph nodes"
+            },
+            "M": {
+                "M0": "No distant metastasis - Localized cancer",
+                "M1": "Distant metastasis present - Metastatic cancer"
+            }
+        },
+        "margin_status": {
+            "Clear/Negative margins": "Cancer cells not at the edge - Good surgical outcome",
+            "Positive margins": "Cancer cells at the edge - Residual cancer possible",
+            "Close margins (< 2mm)": "Very close to the edge - Monitoring required",
+            "R0": "Microscopically negative margins",
+            "R1": "Microscopically positive margins",
+            "R2": "Macroscopically positive margins"
+        }
+    },
+    "risk_stratification": {
+        "high_probability_cancer": {
+            "confidence": "85-100%",
+            "criteria": [
+                "definitive pathological diagnosis of carcinoma/malignancy",
+                "definitive histological confirmation"
+            ],
+            "recommendation": "Immediate oncology referral required. Consult oncologist within 1-2 weeks.",
+            "urgency": "CRITICAL"
+        },
+        "moderate_high_probability": {
+            "confidence": "60-84%",
+            "criteria": [
+                "suspicious/atypical cells with high-grade features",
+                "strong suggestive language"
+            ],
+            "recommendation": "Urgent oncology consultation. Additional biopsy or imaging may be required.",
+            "urgency": "HIGH"
+        },
+        "precancerous_lesion": {
+            "confidence": "30-59%",
+            "criteria": [
+                "pre-malignant changes",
+                "high-grade dysplasia",
+                "carcinoma in situ"
+            ],
+            "recommendation": "Close monitoring and specialist consultation. Follow-up biopsy within 3-6 months.",
+            "urgency": "MODERATE"
+        },
+        "low_probability_cancer": {
+            "confidence": "0-29%",
+            "criteria": [
+                "clearly benign pathology",
+                "no suspicious features",
+                "normal/reactive tissue"
+            ],
+            "recommendation": "Low cancer risk. Routine follow-up as per clinical guidelines.",
+            "urgency": "LOW"
+        }
+    },
+    "disclaimer": "This AI system is designed to assist in understanding pathology reports. It is NOT a replacement for professional medical diagnosis. All results must be interpreted by a qualified pathologist or oncologist. Do not make any medical decisions based solely on this AI analysis."
+}

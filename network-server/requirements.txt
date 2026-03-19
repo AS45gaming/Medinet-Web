@@ -1,0 +1,33 @@
+# Network Security Backend Requirements
+# Core Framework
+flask==3.0.2
+flask-cors==4.0.0
+flask-sock==0.7.0
+flask-socketio==5.3.6
+python-socketio==5.11.1
+# Security & Network Analysis
+scapy==2.5.0
+pyshark==0.6
+python-nmap==0.7.1
+# IDS/IPS
+suricata-update
+# Threat Intelligence
+requests==2.31.0
+geoip2==4.7.0
+# Database
+pymongo==4.6.1
+psycopg2-binary==2.9.9
+redis==5.0.1
+# Message Brokers
+kafka-python==2.0.2
+paho-mqtt==2.0.0
+# Utilities
+python-dotenv==1.0.1
+schedule==1.2.1
+loguru==0.7.2
+# Data Processing
+pandas==2.2.0
+numpy==1.26.3
+# API
+marshmallow==3.20.2
+apispec==6.4.0
