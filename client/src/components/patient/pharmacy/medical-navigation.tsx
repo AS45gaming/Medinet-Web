@@ -82,13 +82,7 @@ export const TabNavigation = ({ activeTab, onTabChange }) => {
                   <button
                     key={tab.id}
                     id={tab.id === "hospital" ? "hospitals-tab" : tab.id === "doctor" ? "doctors-tab" : undefined}
-                    onClick={() => {
-                      if (tab.id === 'doctor') {
-                        navigate('/all-specialties');
-                      } else {
-                        onTabChange(tab.id);
-                      }
-                    }}
+                    onClick={() => onTabChange(tab.id)}
                     className={`relative flex-1 flex items-center justify-center py-4 px-6 rounded-2xl transition-all duration-300 group ${
                       isActive ? 'text-blue-900' : 'text-blue-800/90 hover:text-blue-900'
                     }`}
@@ -178,8 +172,7 @@ const MedicalNavigation = () => {
       if (id === "doctors-tab") {
         console.log("[AnveClick] Switching to Doctors tab");
         setActiveTab("doctor");
-        console.log("[AnveClick] Switching to Doctors tab, navigating");
-        window.location.href = '/all-specialties';
+        document.getElementById("doctors-tab")?.click?.();
         return;
       }
     };
