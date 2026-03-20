@@ -1,7 +1,7 @@
 import { Toaster as Sonner } from "./ui/sonner";
 import { TooltipProvider } from "./ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import { ErrorBoundary } from "react-error-boundary";
 import { ProtectedRoute } from "../ProtectedRoute";
 import { SocketProvider } from "../SocketContext";
@@ -220,6 +220,34 @@ const AnveNavigationListener = () => {
   return null;
 };
 
+const AnveVoiceWidgetLoader = () => {
+  const location = useLocation();
+  // The loading screen is displayed at the root path '/'
+  const isLoading = location.pathname === '/';
+
+  useEffect(() => {
+    if (!isLoading) {
+      const scriptId = 'anve-voice-script';
+      if (!document.getElementById(scriptId)) {
+        const script = document.createElement('script');
+        script.id = scriptId;
+        script.src = 'https://aaxlcyouksuljvmypyhy.supabase.co/functions/v1/voice-assistant-embed-js?embedId=ab9d9582-d89a-44b2-86cd-6eabcb5c09ab&position=bottom-right&theme=light';
+        script.async = true;
+        document.body.appendChild(script);
+      }
+    } else {
+      // Clean up the script if we return to the loading screen
+      const script = document.getElementById('anve-voice-script');
+      if (script) script.remove();
+      // Remove any previously rendered anve widget container just in case
+      const widget = document.getElementById('anve-voice-widget');
+      if (widget) widget.remove();
+    }
+  }, [isLoading]);
+
+  return null;
+};
+
 const App = () => {
   // Mock authentication state
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -248,6 +276,7 @@ const App = () => {
                   <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
                     <Sonner />
                     <AnveNavigationListener />
+                    <AnveVoiceWidgetLoader />
                     <Routes>
                       <Route path="/" element={<MedinetLoadingPage />} />
 
