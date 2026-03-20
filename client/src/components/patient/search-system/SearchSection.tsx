@@ -133,7 +133,7 @@ const medicalKeywords = {
   appointment: {
     pages: [
       "/appointment-booking",
-      "/Person-Visit-Booking",
+      "/medical-booking",
       "/book-appointment",
     ],
     info: "Schedule medical appointments with healthcare professionals.",

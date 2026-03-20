@@ -1048,6 +1048,7 @@ const BookingPage = () => {
               </div>
               
               <Button 
+                id="payment-btn"
                 onClick={handleNextStep} 
                 className="w-full h-14 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-lg font-bold rounded-2xl shadow-xl shadow-blue-500/20 transition-all duration-300 active:scale-95"
               >

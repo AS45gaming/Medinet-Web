@@ -345,7 +345,7 @@ const patientRoutes: AppRoute[] = [
     element: <Specilaziedtreatmentleartnmore />,
   },
   { path: "/medical-booking", element: <MedicalNavigationfrom /> },
-  { path: "/Person-Visit-Booking", element: <PersonVisitBooking /> },
+  // { path: "/Person-Visit-Booking", element: <PersonVisitBooking /> },
   { path: "/medical-booking", element: <MedicalNavigationfrom /> },
   { path: "/PillsManagement", element: < PillsManagement /> },
   { path: "/SkinHairCareStore", element: < SkinHairCareStore /> },

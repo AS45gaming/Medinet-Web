@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader } from "../../../../ui/card";
 import { Button } from "../../../../ui/button";
 import { Badge } from "../../../../ui/badge";
 import { Star, MapPin, Clock, Video, Phone, Heart, Shield, Languages, Zap, Calendar } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 interface Slot {
@@ -67,6 +67,7 @@ export function DoctorCard({
   nextAvailableSlot = "Today 2:00 PM"
 }: DoctorCardProps) {
   const [isFavorite, setIsFavorite] = useState(false);
+  const navigate = useNavigate();
 
   const openGoogleMaps = () => {
     const { lat, lng, address, city, state } = location;
@@ -117,7 +118,17 @@ export function DoctorCard({
   };
 
   return (
-    <Card className="group hover:shadow-xl transition-all duration-300 hover:scale-[1.02] border border-gray-200/60 overflow-hidden">
+    <div
+      id={`card-${specialty.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+      onClick={(e) => {
+        const target = e.target as HTMLElement;
+        if (!target.closest('a') && !target.closest('button')) {
+          navigate('/medical-booking');
+        }
+      }}
+      className="cursor-pointer h-full transition-transform"
+    >
+    <Card className="group hover:shadow-xl transition-all duration-300 hover:scale-[1.02] border border-gray-200/60 overflow-hidden h-full">
       {/* Header with Gradient Background */}
       <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-gray-200/60">
         <CardHeader className="pb-4">
@@ -279,5 +290,6 @@ export function DoctorCard({
         </div>
       </CardContent>
     </Card>
+    </div>
   );
 }

@@ -547,6 +547,7 @@ const DeliveryForm: React.FC<DeliveryFormProps> = ({ onSuccess, onCancel }) => {
           Back to Cart
         </Button>
         <Button 
+          id="payment-btn"
           type="submit"
           form="deliveryForm"
           className="bg-blue-600 hover:bg-blue-700"

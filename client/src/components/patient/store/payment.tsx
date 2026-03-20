@@ -499,6 +499,7 @@ const PricingPage = ({ selectedPlan }: { selectedPlan: Plan }) => {
           
           {currentStep === 0 ? (
             <button
+              id="payment-btn"
               onClick={handleNext}
               className="px-6 py-2.5 rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 font-medium transition-colors"
               type="button"

@@ -640,6 +640,7 @@ export default function Therapists() {
                     Back
                   </Button>
                   <Button
+                    id="payment-btn"
                     onClick={handleNextStep}
                     disabled={!patientInfo.name || !patientInfo.email || !patientInfo.phone}
                     className="flex-1 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-semibold"
